@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DOODLE & PLAY! | Children's Storybooks</title>
+
+<meta name="description" content="Discover children's storybooks, colourful adventures and creative reading experiences at DOODLE & PLAY!">
+
+<style>
+:root {
+    --purple: #7454c8;
+    --pink: #ff83a8;
+    --yellow: #ffdc72;
+    --blue: #a9e4f5;
+    --dark: #343047;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf2;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+header {
+    background: white;
+    padding: 14px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 15px #00000010;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    color: var(--purple);
+    font-size: 25px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.brand span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ef7196;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--purple);
+}
+
+.hero {
+    padding: 85px 7%;
+    text-align: center;
+    background:
+        radial-gradient(circle at 10% 20%, #ffcfdf 0, transparent 28%),
+        radial-gradient(circle at 90% 20%, #c8efff 0, transparent 30%),
+        radial-gradient(circle at 50% 100%, #fff0b9 0, transparent 40%),
+        #f5edff;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    color: var(--purple);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.tagline {
+    color: #e56b92;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    font-size: 18px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--purple);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 25px;
+    border: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #5838a9;
+}
+
+section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    color: var(--purple);
+    margin-bottom: 12px;
+}
+
+.section-intro {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 35px;
+    color: #777;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.book-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #00000010;
+    transition: transform 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+.book-cover {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    background: #f4efff;
+    padding: 15px;
+}
+
+.book-info {
+    padding: 20px;
+}
+
+.book-info h3 {
+    color: var(--purple);
+    margin-bottom: 8px;
+}
+
+.category {
+    display: inline-block;
+    background: #f1eaff;
+    color: var(--purple);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.book-info p {
+    font-size: 14px;
+    color: #666;
+}
+
+.book-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.small-button {
+    padding: 9px 14px;
+    border-radius: 20px;
+    background: var(--purple);
+    color: white;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.amazon-button {
+    background: #ff9900;
+    color: #282828;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: white;
+    border-radius: 18px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.empty-state h3 {
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+#bookDetails {
+    display: none;
+    background: white;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px #00000012;
+}
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: minmax(180px, 280px) 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.detail-cover {
+    width: 100%;
+    max-height: 370px;
+    object-fit: contain;
+    background: #f5efff;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.reviews {
+    border-top: 2px solid #eee;
+    margin-top: 35px;
+    padding-top: 25px;
+}
+
+.reviews h3 {
+    color: var(--purple);
+    margin-bottom: 15px;
+}
+
+.review-card {
+    background: #fff8ed;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+.review-form {
+    background: #f7f2ff;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 25px;
+}
+
+.review-form input,
+.review-form textarea,
+.review-form select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.review-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.review-note {
+    font-size: 12px;
+    color: #777;
+}
+
+.about {
+    background: #f1eaff;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: 15px auto;
+}
+
+.contact {
+    text-align: center;
+    background: #fff0df;
+}
+
+footer {
+    background: #343047;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width: 650px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-cover {
+        max-width: 250px;
+        margin: auto;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+        DOODLE & PLAY!
+        <span>READ • IMAGINE • EXPLORE</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#books">Our Books</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+    <h1>Welcome to<br>DOODLE & PLAY!</h1>
+
+    <div class="tagline">
+        READ • IMAGINE • EXPLORE
+    </div>
+
+    <p>
+        A world of wonderful stories, colourful adventures
+        and magical reading experiences for little explorers.
+    </p>
+
+    <a href="#books" class="button">
+        EXPLORE OUR BOOKS
+    </a>
+
+</section>
+
+
+<section id="books">
+
+    <h2 class="section-title">Our Books 📚</h2>
+
+    <p class="section-intro">
+        Discover our collection of children's storybooks
+        and creative adventures.
+    </p>
+
+    <div id="bookGrid" class="book-grid">
+
+        <div class="empty-state">
+            <h3>Our Bookshelf Is Growing! 📖</h3>
+            <p>
+                Our published books will appear here.
+                Visit again to discover new adventures!
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="bookDetails">
+
+    <button class="small-button" onclick="closeBook()">
+        ← Back to Books
+    </button>
+
+    <div id="bookContent"></div>
+
+    <div class="reviews">
+
+        <h3>⭐ Reader Reviews</h3>
+
+        <p class="review-note">
+            Reviews shown here belong only to this particular book.
+        </p>
+
+        <div id="reviewList"></div>
+
+        <div class="review-form">
+
+            <h3>Share Your Review</h3>
+
+            <form id="reviewForm">
+
+                <label>Your Name</label>
+                <input
+                    type="text"
+                    id="reviewName"
+                    maxlength="50"
+                    required
+                >
+
+                <label>Your Rating</label>
+                <select id="reviewRating" required>
+                    <option value="">Select a rating</option>
+                    <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+                    <option value="4">⭐⭐⭐⭐ - Very Good</option>
+                    <option value="3">⭐⭐⭐ - Good</option>
+                    <option value="2">⭐⭐ - Fair</option>
+                    <option value="1">⭐ - Needs Improvement</option>
+                </select>
+
+                <label>Your Review</label>
+                <textarea
+                    id="reviewText"
+                    maxlength="1000"
+                    placeholder="Share your thoughts about this book..."
+                    required
+                ></textarea>
+
+                <button class="button" type="submit">
+                    SUBMIT REVIEW
+                </button>
+
+                <p class="review-note">
+                    Reviews will be checked before appearing publicly.
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="about" id="about">
+
+    <h2 class="section-title">About DOODLE & PLAY!</h2>
+
+    <p>
+        DOODLE & PLAY! is a children's publishing brand
+        dedicated to bringing stories, imagination and
+        creative adventures to young readers.
+    </p>
+
+    <p>
+        Every book opens the door to a new world
+        of curiosity, discovery and learning.
+    </p>
+
+    <h3 class="tagline">
+        READ • IMAGINE • EXPLORE
+    </h3>
+
+</section>
+
+
+<section class="contact" id="contact">
+
+    <h2 class="section-title">Get in Touch</h2>
+
+    <p>
+        Have a question or feedback about our books?
+    </p>
+
+    <p>
+        Contact information will be added here.
+    </p>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <p>© 2026 DOODLE & PLAY! All rights reserved.</p>
+
+    <p>READ • IMAGINE • EXPLORE</p>
+
+</footer>
+
+
+<script>
+
+// Firebase and database connection will be added
+// after the Firebase project is configured.
+
+let selectedBookId = null;
+
+let publishedBooks = [];
+
+// Display published books
+function displayBooks() {
+
+    const grid = document.getElementById("bookGrid");
+
+    grid.innerHTML = "";
+
+    if (publishedBooks.length === 0) {
+
+        grid.innerHTML = `
+            <div class="empty-state">
+                <h3>Our Bookshelf Is Growing! 📖</h3>
+                <p>
+                    Our published books will appear here.
+                    Visit again to discover new adventures!
+                </p>
+            </div>
+        `;
+
+        return;
+    }
+
+    publishedBooks.forEach(book => {
+
+        const card = document.createElement("article");
+
+        card.className = "book-card";
+
+        const image = document.createElement("img");
+
+        image.className = "book-cover";
+        image.src = book.cover || "";
+        image.alt = book.title + " book cover";
+
+        const info = document.createElement("div");
+
+        info.className = "book-info";
+
+        const title = document.createElement("h3");
+        title.textContent = book.title;
+
+        const category = document.createElement("span");
+
+        category.className = "category";
+        category.textContent = book.category || "Children's Book";
+
+        const description = document.createElement("p");
+
+        description.textContent = book.description || "";
+
+        const actions = document.createElement("div");
+
+        actions.className = "book-actions";
+
+        const details = document.createElement("button");
+
+        details.className = "small-button";
+        details.textContent = "Read More";
+        details.onclick = () => openBook(book.id);
+
+        actions.appendChild(details);
+
+        if (book.amazonLink) {
+
+            const amazon = document.createElement("a");
+
+            amazon.className = "small-button amazon-button";
+            amazon.textContent = "Buy on Amazon";
+            amazon.href = book.amazonLink;
+            amazon.target = "_blank";
+            amazon.rel = "noopener noreferrer";
+
+            actions.appendChild(amazon);
+        }
+
+        info.append(title, category, description, actions);
+
+        card.append(image, info);
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+// Open a specific book
+function openBook(bookId) {
+
+    const book = publishedBooks.find(item => item.id === bookId);
+
+    if (!book) return;
+
+    selectedBookId = bookId;
+
+    document.getElementById("bookGrid").classList.add("hidden");
+
+    document.getElementById("bookDetails").style.display = "block";
+
+    document.getElementById("bookContent").innerHTML = "";
+
+    const layout = document.createElement("div");
+    layout.className = "detail-layout";
+
+    const image = document.createElement("img");
+    image.className = "detail-cover";
+    image.src = book.cover || "";
+    image.alt = book.title + " book cover";
+
+    const information = document.createElement("div");
+
+    const title = document.createElement("h2");
+    title.textContent = book.title;
+
+    const category = document.createElement("p");
+    category.textContent = book.category || "Children's Book";
+
+    const description = document.createElement("p");
+    description.textContent = book.description || "";
+
+    information.append(title, category, description);
+
+    if (book.amazonLink) {
+
+        const link = document.createElement("a");
+
+        link.href = book.amazonLink;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "button";
+        link.textContent = "BUY ON AMAZON";
+
+        information.appendChild(link);
+    }
+
+    layout.append(image, information);
+
+    document.getElementById("bookContent").appendChild(layout);
+
+    document.getElementById("reviewList").innerHTML = `
+        <p>Reviews for this book will appear here.</p>
+    `;
+
+    document.getElementById("bookDetails").scrollIntoView();
+
+}
+
+
+// Return to the bookshelf
+function closeBook() {
+
+    document.getElementById("bookDetails").style.display = "none";
+
+    document.getElementById("bookGrid").classList.remove("hidden");
+
+    document.getElementById("books").scrollIntoView();
+
+}
+
+
+// Review form placeholder
+document.getElementById("reviewForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert(
+        "The review system will be activated after the secure database is connected."
+    );
+
+});
+
+
+displayBooks();
+
+</script>
+
+</body>
+</html>
