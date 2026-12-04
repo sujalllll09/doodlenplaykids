@@ -1,3 +1,13 @@
 {
-  "books": []
+  "books": [
+    {
+      "id": "hare-and-tortoise",
+      "title": "The Hare and the Tortoise",
+      "description": "A delightful children's story about the classic race between a hare and a tortoise.",
+      "category": "Animal Stories",
+      "cover": "images/book-covers/hare-and-tortoise.jpg",
+      "amazonLink": "YOUR_AMAZON_BOOK_LINK",
+      "published": true
+    }
+  ]
 }
